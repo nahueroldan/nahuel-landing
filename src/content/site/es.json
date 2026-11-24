@@ -1,0 +1,161 @@
+{
+  "meta": {
+    "title": "Nahuel Roldan | Consultoría de desarrollo web, API y fullstack",
+    "description": "Consultoría IT para equipos y fundadores: desarrollo web, APIs y productos fullstack, desde la idea hasta producción."
+  },
+  "a11y": {
+    "skip": "Saltar al contenido",
+    "nav": "Principal",
+    "switchLang": "English"
+  },
+  "nav": {
+    "services": "Servicios",
+    "process": "Proceso",
+    "faq": "Preguntas",
+    "contact": "Contacto",
+    "projects": "Proyectos"
+  },
+  "hero": {
+    "eyebrow": "Senior software engineer · Consultoría IT",
+    "title": "Software que funciona en producción, sin vueltas",
+    "subtitle": "Más de 10 años construyendo aplicaciones web, APIs y dashboards para equipos exigentes. Te ayudo a llevar tu producto a producción con una base técnica sólida.",
+    "cta": "Contame tu proyecto",
+    "proof": "Experiencia en fintech, salud y educación"
+  },
+  "services": {
+    "heading": "Qué puedo hacer por tu proyecto",
+    "items": [
+      {
+        "title": "Desarrollo web",
+        "text": "Interfaces rápidas, accesibles y mantenibles, incluidos dashboards complejos de visualización de datos.",
+        "tags": [
+          "TypeScript",
+          "React",
+          "Next.js"
+        ]
+      },
+      {
+        "title": "APIs y backend",
+        "text": "Servicios claros y documentados en Node.js o Java Spring Boot, con REST, GraphQL, autenticación y base de datos.",
+        "tags": [
+          "Node.js",
+          "Spring Boot",
+          "GraphQL"
+        ]
+      },
+      {
+        "title": "Producto fullstack",
+        "text": "De la idea al lanzamiento: arquitectura, desarrollo y despliegue en un solo flujo, con un único responsable.",
+        "tags": [
+          "Next.js",
+          "Node.js",
+          "Docker"
+        ]
+      },
+      {
+        "title": "Consultoría técnica",
+        "text": "Revisión de arquitectura, CI/CD, estrategia de testing y observabilidad para destrabar a tu equipo.",
+        "tags": [
+          "CI/CD",
+          "Cypress",
+          "New Relic"
+        ]
+      }
+    ]
+  },
+  "tagline": "Menos ruido, más producto. Código claro que tu equipo puede mantener mucho después de mi entrega.",
+  "steps": {
+    "heading": "Cómo trabajamos",
+    "items": [
+      {
+        "title": "Entender",
+        "text": "Una llamada corta para definir objetivo, alcance y plazos reales."
+      },
+      {
+        "title": "Construir",
+        "text": "Entregas chicas y frecuentes, con avances que podés ver y probar cada semana."
+      },
+      {
+        "title": "Lanzar y acompañar",
+        "text": "Despliegue a producción, documentación y soporte para que no quedes solo."
+      }
+    ]
+  },
+  "faq": {
+    "heading": "Preguntas frecuentes",
+    "items": [
+      {
+        "q": "¿Con qué tipo de clientes trabajás?",
+        "a": "Con fundadores, startups y equipos que necesitan sumar capacidad técnica o resolver algo puntual."
+      },
+      {
+        "q": "¿Cómo se define el precio?",
+        "a": "Según el alcance. Después de la primera llamada te paso una propuesta clara con entregables y plazos."
+      },
+      {
+        "q": "¿Puedo contratarte solo para una parte del proyecto?",
+        "a": "Sí. Podés pedir solo una API, una revisión de código o una landing, sin compromiso de un proyecto completo."
+      },
+      {
+        "q": "¿Quién es dueño del código?",
+        "a": "Vos. Todo el código y la documentación quedan en tu repositorio desde el primer día."
+      },
+      {
+        "q": "¿Cuánto tarda en empezar un proyecto?",
+        "a": "Depende de mi agenda del momento. Escribime y te confirmo la fecha de inicio en la primera respuesta."
+      },
+      {
+        "q": "¿Ofrecés mantenimiento después del lanzamiento?",
+        "a": "Sí, con soporte mensual opcional para cambios, mejoras y monitoreo."
+      }
+    ]
+  },
+  "contact": {
+    "heading": "Hablemos de tu proyecto",
+    "text": "Contame qué necesitás y te respondo con los próximos pasos.",
+    "cta": "Escribime por email",
+    "email": "nahuroldan08@gmail.com",
+    "whatsapp": "https://wa.me/5491156979672",
+    "linkedin": "https://www.linkedin.com/in/nahuel-roldan-1b2220121/"
+  },
+  "footer": {
+    "rights": "Todos los derechos reservados.",
+    "privacy": "Privacidad"
+  },
+  "projects": {
+    "heading": "Proyectos recientes"
+  },
+  "terminal": {
+    "title": "nahuel@consultoria",
+    "role": "Senior software engineer",
+    "focus": "web · api · fullstack",
+    "status": "disponible para nuevos proyectos"
+  },
+  "privacy": {
+    "title": "Política de privacidad",
+    "updated": "Última actualización: noviembre de 2026",
+    "back": "Volver al inicio",
+    "sections": [
+      {
+        "title": "Qué datos recolecto",
+        "text": "Este sitio no recolecta datos personales de forma automática. No tiene formularios, cuentas de usuario ni registros propios de visitantes."
+      },
+      {
+        "title": "Cookies y analítica",
+        "text": "No uso cookies ni herramientas de analítica o seguimiento, propias ni de terceros. Tu visita no deja ningún rastro en este sitio."
+      },
+      {
+        "title": "Cuando me escribís",
+        "text": "Si me contactás por email o WhatsApp, uso tus datos (nombre, dirección o número y el contenido del mensaje) solo para responderte y, si avanzamos, para coordinar el trabajo. No los comparto ni los vendo. Esos mensajes quedan en los servicios de email y mensajería que uses, con sus propias políticas."
+      },
+      {
+        "title": "Enlaces externos",
+        "text": "El sitio enlaza a LinkedIn, WhatsApp y a proyectos de terceros. Esos sitios tienen sus propias políticas de privacidad, que no controlo."
+      },
+      {
+        "title": "Tus derechos",
+        "text": "Podés pedirme en cualquier momento que acceda, corrija o borre la información que me hayas enviado, escribiendo al email de contacto."
+      }
+    ]
+  }
+}

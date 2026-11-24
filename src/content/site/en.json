@@ -1,0 +1,161 @@
+{
+  "meta": {
+    "title": "Nahuel Roldan | Web, API and fullstack development consulting",
+    "description": "IT consulting for teams and founders: web development, APIs and fullstack products, from idea to production."
+  },
+  "a11y": {
+    "skip": "Skip to content",
+    "nav": "Main",
+    "switchLang": "Español"
+  },
+  "nav": {
+    "services": "Services",
+    "process": "Process",
+    "faq": "FAQ",
+    "contact": "Contact",
+    "projects": "Projects"
+  },
+  "hero": {
+    "eyebrow": "Senior software engineer · IT consulting",
+    "title": "Software that works in production, no detours",
+    "subtitle": "Over 10 years building web apps, APIs and dashboards for demanding teams. I help you take your product to production on a solid technical base.",
+    "cta": "Tell me about your project",
+    "proof": "Experience in fintech, healthcare and education"
+  },
+  "services": {
+    "heading": "What I can do for your project",
+    "items": [
+      {
+        "title": "Web development",
+        "text": "Fast, accessible and maintainable interfaces, including complex data visualization dashboards.",
+        "tags": [
+          "TypeScript",
+          "React",
+          "Next.js"
+        ]
+      },
+      {
+        "title": "APIs and backend",
+        "text": "Clear, documented services in Node.js or Java Spring Boot, with REST, GraphQL, authentication and databases.",
+        "tags": [
+          "Node.js",
+          "Spring Boot",
+          "GraphQL"
+        ]
+      },
+      {
+        "title": "Fullstack product",
+        "text": "From idea to launch: architecture, development and deployment in one flow, with a single owner.",
+        "tags": [
+          "Next.js",
+          "Node.js",
+          "Docker"
+        ]
+      },
+      {
+        "title": "Technical consulting",
+        "text": "Architecture review, CI/CD, testing strategy and observability to unblock your team.",
+        "tags": [
+          "CI/CD",
+          "Cypress",
+          "New Relic"
+        ]
+      }
+    ]
+  },
+  "tagline": "Less noise, more product. Clear code your team can maintain long after I hand it over.",
+  "steps": {
+    "heading": "How we work",
+    "items": [
+      {
+        "title": "Understand",
+        "text": "A short call to define the goal, scope and real timelines."
+      },
+      {
+        "title": "Build",
+        "text": "Small, frequent deliveries, with progress you can see and test every week."
+      },
+      {
+        "title": "Launch and support",
+        "text": "Production deployment, documentation and support so you are never left alone."
+      }
+    ]
+  },
+  "faq": {
+    "heading": "Frequently asked questions",
+    "items": [
+      {
+        "q": "What kind of clients do you work with?",
+        "a": "Founders, startups and teams that need extra technical capacity or a specific problem solved."
+      },
+      {
+        "q": "How is pricing defined?",
+        "a": "By scope. After the first call I send a clear proposal with deliverables and timelines."
+      },
+      {
+        "q": "Can I hire you for just one part of a project?",
+        "a": "Yes. You can ask for only an API, a code review or a landing page, with no full project commitment."
+      },
+      {
+        "q": "Who owns the code?",
+        "a": "You do. All code and documentation live in your repository from day one."
+      },
+      {
+        "q": "How soon can a project start?",
+        "a": "It depends on my current schedule. Write to me and I will confirm a start date in my first reply."
+      },
+      {
+        "q": "Do you offer maintenance after launch?",
+        "a": "Yes, with optional monthly support for changes, improvements and monitoring."
+      }
+    ]
+  },
+  "contact": {
+    "heading": "Let's talk about your project",
+    "text": "Tell me what you need and I will reply with next steps.",
+    "cta": "Email me",
+    "email": "nahuroldan08@gmail.com",
+    "whatsapp": "https://wa.me/5491156979672",
+    "linkedin": "https://www.linkedin.com/in/nahuel-roldan-1b2220121/"
+  },
+  "footer": {
+    "rights": "All rights reserved.",
+    "privacy": "Privacy"
+  },
+  "projects": {
+    "heading": "Recent projects"
+  },
+  "terminal": {
+    "title": "nahuel@consulting",
+    "role": "Senior software engineer",
+    "focus": "web · api · fullstack",
+    "status": "open to new projects"
+  },
+  "privacy": {
+    "title": "Privacy policy",
+    "updated": "Last updated: November 2026",
+    "back": "Back to home",
+    "sections": [
+      {
+        "title": "What data I collect",
+        "text": "This site does not automatically collect personal data. It has no forms, user accounts or its own visitor logs."
+      },
+      {
+        "title": "Cookies and analytics",
+        "text": "I do not use cookies or any analytics or tracking tools, first party or third party. Your visit leaves no trace on this site."
+      },
+      {
+        "title": "When you write to me",
+        "text": "If you contact me by email or WhatsApp, I use your details (name, address or number, and the content of your message) only to reply and, if we move forward, to coordinate the work. I do not share or sell them. Those messages stay in the email and messaging services you use, under their own policies."
+      },
+      {
+        "title": "External links",
+        "text": "The site links to LinkedIn, WhatsApp and third party projects. Those sites have their own privacy policies, which I do not control."
+      },
+      {
+        "title": "Your rights",
+        "text": "You can ask me at any time to access, correct or delete the information you sent me, by writing to the contact email."
+      }
+    ]
+  }
+}

@@ -1,0 +1,143 @@
+---
+import { getEntry, getCollection } from 'astro:content';
+import { Icon } from 'astro-icon/components';
+import Layout from '../../layouts/Layout.astro';
+
+export function getStaticPaths() {
+  return [{ params: { lang: 'es' } }, { params: { lang: 'en' } }];
+}
+
+const { lang } = Astro.params;
+const entry = await getEntry('site', lang);
+if (!entry) throw new Error(`Missing content for ${lang}`);
+const c = entry.data;
+const projects = (await getCollection('projects', (p) => p.data.lang === lang)).sort((a, b) => a.data.order - b.data.order);
+const other = lang === 'es' ? 'en' : 'es';
+const words = c.tagline.split(' ');
+---
+<Layout title={c.meta.title} description={c.meta.description} lang={lang}>
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-white focus:text-black focus:px-3 focus:py-2 focus:rounded-lg">{c.a11y.skip}</a>
+
+  <header class="fixed inset-x-0 top-4 z-40 mx-auto flex max-w-3xl items-center justify-between rounded-2xl border border-line bg-black/60 px-4 py-2 backdrop-blur-md">
+    <a href={`/${lang}/`} class="font-mono text-sm font-semibold">nahuel<span class="text-accent">.dev</span></a>
+    <nav class="hidden items-center gap-6 text-sm text-muted sm:flex" aria-label={c.a11y.nav}>
+      <a class="transition-colors duration-300 hover:text-white" href="#services">{c.nav.services}</a>
+      {projects.length > 0 && <a class="transition-colors duration-300 hover:text-white" href="#projects">{c.nav.projects}</a>}
+      <a class="transition-colors duration-300 hover:text-white" href="#process">{c.nav.process}</a>
+      <a class="transition-colors duration-300 hover:text-white" href="#faq">{c.nav.faq}</a>
+    </nav>
+    <div class="flex items-center gap-2">
+      <a href={`/${other}/`} lang={other} hreflang={other} aria-label={c.a11y.switchLang} class="font-mono text-xs uppercase text-muted transition-colors duration-300 hover:text-white">{other}</a>
+      <a href="#contact" class="btn btn-primary text-sm">{c.nav.contact}</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="mx-auto flex min-h-screen max-w-5xl flex-col items-center justify-center px-4 pt-24 pb-24 text-center">
+      <p class="reveal mb-6 inline-flex items-center gap-2 rounded-full border border-line px-3 py-1 font-mono text-xs text-muted">
+        <span class="size-2 rounded-full bg-accent"></span>{c.hero.eyebrow}
+      </p>
+      <h1 class="reveal text-fade max-w-[680px] text-5xl leading-[1.05] sm:text-7xl">{c.hero.title}</h1>
+      <p class="reveal mt-6 max-w-[680px] text-lg text-muted">{c.hero.subtitle}</p>
+      <div class="reveal mt-10 flex flex-wrap items-center justify-center gap-3">
+        <a href="#contact" class="btn btn-primary">{c.hero.cta}<Icon aria-hidden="true" name="ph:arrow-right" /></a>
+        <a href={c.contact.linkedin} target="_blank" rel="noopener noreferrer" class="btn btn-ghost"><Icon aria-hidden="true" name="ph:linkedin-logo" />LinkedIn</a>
+      </div>
+      <p class="reveal mt-10 font-mono text-xs text-muted">{c.hero.proof}</p>
+      <div class="reveal mt-12 w-full max-w-xl overflow-hidden rounded-2xl border border-line bg-surface text-left" aria-hidden="true">
+        <div class="flex items-center gap-2 border-b border-line px-4 py-3">
+          <span class="size-3 rounded-full bg-line"></span><span class="size-3 rounded-full bg-line"></span><span class="size-3 rounded-full bg-line"></span>
+          <span class="ml-2 font-mono text-xs text-muted">{c.terminal.title}</span>
+        </div>
+        <pre class="overflow-x-auto p-4 font-mono text-xs leading-6 text-muted sm:text-sm"><code><span class="text-accent">$</span> whoami
+<span class="text-white">{c.terminal.role}</span>
+<span class="text-accent">$</span> stack ls
+<span class="text-white">typescript react next.js node.js spring boot</span>
+<span class="text-accent">$</span> focus
+<span class="text-white">{c.terminal.focus}</span>
+<span class="text-accent">$</span> status
+<span class="text-white">{c.terminal.status}</span><span class="cursor ml-1 inline-block h-4 w-2 translate-y-0.5 bg-accent"></span></code></pre>
+      </div>
+    </section>
+
+    <section id="services" class="mx-auto max-w-5xl px-4 py-24">
+      <h2 class="reveal mb-12 text-3xl sm:text-5xl">{c.services.heading}</h2>
+      <div class="grid gap-4 sm:grid-cols-2">
+        {c.services.items.map((s) => (
+          <article class="reveal rounded-2xl border border-line bg-surface p-6 transition-colors duration-300 hover:bg-surface-2">
+            <h3 class="text-xl">{s.title}</h3>
+            <p class="mt-3 text-muted">{s.text}</p>
+            <ul class="mt-6 flex flex-wrap gap-2">
+              {s.tags.map((t) => <li class="rounded-md border border-line px-2 py-1 font-mono text-xs text-muted">{t}</li>)}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    {projects.length > 0 && (
+      <section id="projects" class="mx-auto max-w-5xl px-4 py-24">
+        <h2 class="reveal mb-12 text-3xl sm:text-5xl">{c.projects.heading}</h2>
+        <div class="grid gap-4 sm:grid-cols-2">
+          {projects.map((p) => (
+            <article class="reveal rounded-2xl border border-line bg-surface p-6 transition-colors duration-300 hover:bg-surface-2">
+              <h3 class="text-xl">{p.data.link ? <a href={p.data.link} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2">{p.data.title}<Icon aria-hidden="true" name="ph:arrow-up-right" /></a> : p.data.title}</h3>
+              <p class="mt-3 text-muted">{p.data.summary}</p>
+              <ul class="mt-6 flex flex-wrap gap-2">
+                {p.data.stack.map((t) => <li class="rounded-md border border-line px-2 py-1 font-mono text-xs text-muted">{t}</li>)}
+              </ul>
+            </article>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <section class="mx-auto max-w-5xl px-4 py-24" data-tagline>
+      <p class="text-4xl leading-tight font-semibold sm:text-6xl">
+        {words.map((w) => <><span class="tag-word">{w}</span>{' '}</>)}
+      </p>
+    </section>
+
+    <section id="process" class="mx-auto max-w-5xl px-4 py-24">
+      <h2 class="reveal mb-12 text-3xl sm:text-5xl">{c.steps.heading}</h2>
+      <ol class="grid gap-4 sm:grid-cols-3">
+        {c.steps.items.map((s, i) => (
+          <li class="reveal rounded-2xl border border-line bg-surface p-6">
+            <span class="font-mono text-sm text-accent">0{i + 1}</span>
+            <h3 class="mt-4 text-xl">{s.title}</h3>
+            <p class="mt-3 text-muted">{s.text}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section id="faq" class="mx-auto max-w-5xl px-4 py-24">
+      <h2 class="reveal mb-12 text-3xl sm:text-5xl">{c.faq.heading}</h2>
+      <div class="max-w-3xl divide-y divide-line rounded-2xl border border-line">
+        {c.faq.items.map((f) => (
+          <details class="group reveal p-4">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold">
+              {f.q}<Icon aria-hidden="true" name="ph:plus" class="shrink-0 transition-transform duration-300 motion-reduce:transition-none group-open:rotate-45" />
+            </summary>
+            <p class="mt-3 text-muted">{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <section id="contact" class="mx-auto max-w-3xl px-4 py-24 text-center">
+      <h2 class="reveal text-fade text-4xl sm:text-6xl">{c.contact.heading}</h2>
+      <p class="reveal mx-auto mt-6 max-w-[680px] text-lg text-muted">{c.contact.text}</p>
+      <div class="reveal mt-10 flex flex-wrap items-center justify-center gap-3">
+        <a href={`mailto:${c.contact.email}`} class="btn btn-primary"><Icon aria-hidden="true" name="ph:envelope-simple" />{c.contact.cta}</a>
+        <a href={c.contact.whatsapp} target="_blank" rel="noopener noreferrer" class="btn btn-ghost"><Icon aria-hidden="true" name="ph:whatsapp-logo" />WhatsApp</a>
+        <a href={c.contact.linkedin} target="_blank" rel="noopener noreferrer" class="btn btn-ghost"><Icon aria-hidden="true" name="ph:linkedin-logo" />LinkedIn</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-line px-4 py-8 text-center text-sm text-muted">
+    © {new Date().getFullYear()} Nahuel Roldan. {c.footer.rights}
+    <a href={lang === 'es' ? '/es/privacidad/' : '/en/privacy/'} class="ml-3 underline underline-offset-4 transition-colors duration-300 hover:text-white">{c.footer.privacy}</a>
+  </footer>
+</Layout>
