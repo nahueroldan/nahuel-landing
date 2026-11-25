@@ -35,11 +35,11 @@ for (const id of ['ai', 'services', 'process', 'budget', 'faq', 'contact']) {
 }
 check(/href="mailto:[^"]+"/.test(home), 'es/index.html: sin enlace mailto');
 
-// Logos del carrusel: 7 <img> a /logos/ en la copia visible (la copia duplicada los repite) y cada archivo en dist/
+// Logos del carrusel: 8 <img> a /logos/ en la copia visible (la copia duplicada los repite) y cada archivo en dist/
 const logoSrcs = [...home.matchAll(/<img[^>]*src="(\/logos\/[^"]+)"/g)].map((m) => m[1]);
 const uniqueLogos = [...new Set(logoSrcs)];
-check(uniqueLogos.length === 7, `es/index.html: se esperaban 7 logos distintos, hay ${uniqueLogos.length}`);
-check(logoSrcs.length === 14, `es/index.html: se esperaban 7 <img> de logos por copia del carrusel (14), hay ${logoSrcs.length}`);
+check(uniqueLogos.length === 8, `es/index.html: se esperaban 8 logos distintos, hay ${uniqueLogos.length}`);
+check(logoSrcs.length === 16, `es/index.html: se esperaban 8 <img> de logos por copia del carrusel (16), hay ${logoSrcs.length}`);
 for (const src of uniqueLogos) check(existsSync(new URL(`../dist${src}`, import.meta.url)), `falta dist${src}`);
 
 // Timeline de contratacion: 8 items por idioma y sin el texto de los pasos viejos
