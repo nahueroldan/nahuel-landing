@@ -12,6 +12,21 @@ const entry = await getEntry('site', lang);
 if (!entry) throw new Error(`Missing content for ${lang}`);
 const c = entry.data;
 const projects = (await getCollection('projects', (p) => p.data.lang === lang)).sort((a, b) => a.data.order - b.data.order);
+// Dimensiones intrínsecas de cada logo; se escalan a un máximo de 140x28 manteniendo proporción (evita CLS)
+const logoSize: Record<string, [number, number]> = {
+  '/logos/itti-digital.svg': [84, 48],
+  '/logos/digitalhouse.svg': [169, 13],
+  '/logos/crehana.svg': [1014.51, 149.27],
+  '/logos/worldline.svg': [194, 20],
+  '/logos/acsys.webp': [120, 37],
+  '/logos/experta.webp': [177, 56],
+  '/logos/itr.webp': [100, 56],
+};
+const logoDims = (src: string) => {
+  const [w, h] = logoSize[src] ?? [140, 28];
+  const k = Math.min(140 / w, 28 / h);
+  return { width: Math.round(w * k), height: Math.round(h * k) };
+};
 const other = lang === 'es' ? 'en' : 'es';
 const mailto = `mailto:${c.contact.email}?subject=${encodeURIComponent(c.contact.mailSubject)}`;
 const budgetMailto = `mailto:${c.contact.email}?subject=${encodeURIComponent(c.budget.mailSubject)}`;
@@ -96,7 +111,7 @@ const termLines = c.terminal.lines.flatMap((l) => [{ prompt: true, text: l.cmd }
             <ul class="marquee-list" aria-hidden="true">
               {c.companies.items.map((co) => (
                 <li class="marquee-item" aria-hidden={copy === 1 ? 'true' : undefined}>
-                  {co.logo ? <img src={co.logo} alt={co.name} class="marquee-logo" loading="lazy" /> : co.name}
+                  {co.logo ? <img src={co.logo} alt={copy === 0 ? co.name : ''} class="marquee-logo" {...logoDims(co.logo)} loading="lazy" decoding="async" /> : co.name}
                 </li>
               ))}
             </ul>
