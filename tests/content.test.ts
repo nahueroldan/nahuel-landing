@@ -47,6 +47,12 @@ describe('contenido es/en', () => {
     }
   });
 
+  it('LinkedIn y WhatsApp coinciden en ambos idiomas', () => {
+    expect(en.contact.linkedin).toBe(es.contact.linkedin);
+    expect(en.contact.whatsapp).toBe(es.contact.whatsapp);
+    expect(es.contact.linkedin).toMatch(/^https:\/\/www\.linkedin\.com\/in\/[\w-]+\/?$/);
+  });
+
   it('el email es válido y coincide en ambos idiomas', () => {
     expect(es.contact.email).toMatch(/^[^\s@]+@[^\s@]+\.[^\s@]+$/);
     expect(en.contact.email).toBe(es.contact.email);
