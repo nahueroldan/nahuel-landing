@@ -33,10 +33,8 @@ const html = `<!doctype html><html><head><meta charset="utf-8"><style>
 @font-face{font-family:"Geist Mono";font-weight:100 900;src:url("${fontUrl('geist-mono', 'geist-mono-latin-wght-normal.woff2')}") format("woff2")}
 *{margin:0;box-sizing:border-box}
 body{width:1200px;height:630px;background:#000;font-family:Montserrat,sans-serif;color:#fff;position:relative;overflow:hidden}
-.card{position:absolute;inset:40px;background:#181818;border:2px solid #313131;border-radius:24px;padding:56px 64px}
-.brand{display:flex;align-items:center;gap:12px;font-size:22px;color:#9b9b9b;font-weight:500}
-.dot{width:14px;height:14px;border-radius:50%;background:#7cffb2}
-h1{margin-top:44px;font-size:84px;line-height:1;font-weight:600;letter-spacing:-0.02em}
+.card{position:absolute;inset:40px;background:#181818;border:2px solid #313131;border-radius:24px;padding:96px 64px 56px}
+h1{margin-top:0;font-size:84px;line-height:1;font-weight:600;letter-spacing:-0.02em}
 .sub{margin-top:20px;font-size:36px;font-weight:500;color:#fff}
 .stack{margin-top:18px;font-size:26px;font-weight:400;color:#9b9b9b}
 .term{position:absolute;right:56px;bottom:40px;width:390px;background:#000;border:2px solid #313131;border-radius:16px;overflow:hidden}
@@ -47,7 +45,6 @@ h1{margin-top:44px;font-size:84px;line-height:1;font-weight:600;letter-spacing:-
 .cmd b{color:#7cffb2;font-weight:500}
 .out{color:#9b9b9b;white-space:nowrap}
 </style></head><body><div class="card">
-<div class="brand"><span class="dot"></span>nahuel.dev</div>
 <h1>Nahuel Roldan</h1>
 <div class="sub">Desarrollo con IA · Consultoría IT</div>
 <div class="stack">Web · APIs · Fullstack · DevOps</div>
