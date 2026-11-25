@@ -7,9 +7,9 @@ const copy = {
   en: { title: 'This page does not exist', home: 'Home', href: '/en/' },
 };
 ---
-<Layout title="404 | Nahuel Roldan" description="Page not found" lang="es">
+<Layout title="404 | Nahuel Roldan" description="Page not found" lang="es" noindex>
   <main class="mx-auto flex min-h-screen max-w-3xl flex-col items-center justify-center px-4 text-center">
-    <p class="font-mono text-sm text-accent">404</p>
+    <p class="text-sm text-accent">404</p>
     {Object.entries(copy).map(([l, t]) => (
       <div data-lang={l} lang={l} hidden={l !== 'es'}>
         <h1 class="text-fade mt-4 text-4xl sm:text-6xl">{t.title}</h1>
