@@ -9,7 +9,8 @@ const ogImage = new URL('/og.png', Astro.site);
 const ogLocale = lang === 'en' ? 'en_US' : 'es_AR';
 const ogAlternate = lang === 'en' ? 'es_AR' : 'en_US';
 const homeUrl = new URL(`/${lang === 'en' ? 'en' : 'es'}/`, Astro.site).toString();
-const linkedin = 'https://www.linkedin.com/in/nahuel-roldan-1b2220121/';
+// Fuente única: contact.linkedin en src/content/site/{es,en}.json
+const linkedin = site?.contact.linkedin;
 // JSON-LD solo en el home: un ProfessionalService y un Person relacionado
 const jsonLd = {
   '@context': 'https://schema.org',

@@ -66,6 +66,13 @@ for (const [file] of Object.entries(pages)) {
   const has = /application\/ld\+json/.test(read(file));
   check(file.endsWith('privacidad/index.html') || file.endsWith('privacy/index.html') ? !has : has, `${file}: JSON-LD ${has ? 'no esperado' : 'faltante'}`);
 }
+// LinkedIn: misma URL en el botón y en sameAs de ambos idiomas, y sin rastro de la vieja
+for (const f of ['es/index.html', 'en/index.html']) {
+  const html = read(f);
+  check(html.includes('"sameAs":["https://www.linkedin.com/in/nahuroldan/"]'), `${f}: sameAs debe usar la URL de LinkedIn vigente`);
+  check(html.includes('href="https://www.linkedin.com/in/nahuroldan/"'), `${f}: falta el enlace a LinkedIn`);
+  check(!html.includes('nahuel-roldan-1b2220121'), `${f}: quedó la URL vieja de LinkedIn`);
+}
 check(read('robots.txt').includes('Sitemap:'), 'robots.txt sin Sitemap');
 
 if (errors.length) {
