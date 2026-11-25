@@ -2,7 +2,7 @@
   "meta": {
     "title": "Web, API and fullstack development consulting | Nahuel Roldan",
     "description": "IT consulting and AI assisted development for teams and founders: spec driven development, APIs with OAuth and clean architecture, fullstack products and DevOps.",
-    "ogAlt": "Nahuel Roldan | IT consulting · Web, API and fullstack"
+    "ogAlt": "Nahuel Roldan, AI development and IT consulting. Web, APIs, fullstack and DevOps, with a terminal showing Senior software engineer and available for new projects"
   },
   "a11y": {
     "skip": "Skip to content",
@@ -339,31 +339,38 @@
     "play": "Resume companies carousel",
     "items": [
       {
-        "name": "itti digital"
+        "name": "itti digital",
+        "logo": "/logos/itti-digital.svg"
       },
       {
-        "name": "Digital House"
+        "name": "Digital House",
+        "logo": "/logos/digitalhouse.svg"
       },
       {
-        "name": "Crehana"
+        "name": "Crehana",
+        "logo": "/logos/crehana.svg"
       },
       {
-        "name": "Acsys"
+        "name": "Acsys",
+        "logo": "/logos/acsys.webp"
       },
       {
         "name": "Technisys"
       },
       {
-        "name": "Experta ART"
+        "name": "Experta ART",
+        "logo": "/logos/experta.webp"
       },
       {
-        "name": "Worldline"
+        "name": "Worldline",
+        "logo": "/logos/worldline.svg"
       },
       {
         "name": "Everis"
       },
       {
-        "name": "IT Resources"
+        "name": "IT Resources",
+        "logo": "/logos/itr.webp"
       }
     ]
   },

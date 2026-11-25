@@ -22,7 +22,9 @@ Landing bilingüe (es/en) de Nahuel Roldan para captar consultas de desarrollo w
 | `npm run build` | Genera el sitio estático en `dist/` |
 | `npm run preview` | Sirve `dist/` localmente |
 | `npm run smoke` | Revisa `dist/` después del build (páginas, SEO, robots, sitemap). Requiere `npm run build` antes |
-| `npm run og` | Regenera `public/og.png` |
+| `npm run og` | Regenera `public/og.png` con Chromium y las fuentes del sitio. Requiere Chromium: `npx playwright install chromium`, o `CHROMIUM_PATH` con la ruta al ejecutable |
+
+Los logos de empresas (`public/logos/`) son de uso nominativo; procedencia y reglas en [docs/logos.md](docs/logos.md).
 
 ## Editar contenido
 

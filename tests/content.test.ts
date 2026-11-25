@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
 const load = (lang: string) =>
@@ -88,5 +88,15 @@ describe('contenido es/en', () => {
       }
     }
     expect('steps' in es || 'steps' in en).toBe(false);
+  });
+  it('los logos de empresas existen en public/ y coinciden en es y en', () => {
+    const logos = (d: typeof es) => d.companies.items.map((i: { name: string; logo?: string }) => [i.name, i.logo ?? null]);
+    expect(logos(en)).toEqual(logos(es));
+    const withLogo = es.companies.items.filter((i: { logo?: string }) => i.logo);
+    expect(withLogo.length).toBeGreaterThan(0);
+    for (const i of withLogo) {
+      expect(i.logo.startsWith('/logos/'), i.logo).toBe(true);
+      expect(existsSync(new URL(`../public${i.logo}`, import.meta.url)), `falta public${i.logo}`).toBe(true);
+    }
   });
 });

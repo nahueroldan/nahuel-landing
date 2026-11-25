@@ -12,6 +12,21 @@ const entry = await getEntry('site', lang);
 if (!entry) throw new Error(`Missing content for ${lang}`);
 const c = entry.data;
 const projects = (await getCollection('projects', (p) => p.data.lang === lang)).sort((a, b) => a.data.order - b.data.order);
+// Dimensiones intrínsecas de cada logo; se escalan a un máximo de 140x28 manteniendo proporción (evita CLS)
+const logoSize: Record<string, [number, number]> = {
+  '/logos/itti-digital.svg': [84, 48],
+  '/logos/digitalhouse.svg': [169, 13],
+  '/logos/crehana.svg': [1014.51, 149.27],
+  '/logos/worldline.svg': [194, 20],
+  '/logos/acsys.webp': [120, 37],
+  '/logos/experta.webp': [177, 56],
+  '/logos/itr.webp': [100, 56],
+};
+const logoDims = (src: string) => {
+  const [w, h] = logoSize[src] ?? [140, 28];
+  const k = Math.min(140 / w, 28 / h);
+  return { width: Math.round(w * k), height: Math.round(h * k) };
+};
 const other = lang === 'es' ? 'en' : 'es';
 const mailto = `mailto:${c.contact.email}?subject=${encodeURIComponent(c.contact.mailSubject)}`;
 const budgetMailto = `mailto:${c.contact.email}?subject=${encodeURIComponent(c.budget.mailSubject)}`;
@@ -35,7 +50,7 @@ const termLines = c.terminal.lines.flatMap((l) => [{ prompt: true, text: l.cmd }
   <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-white focus:text-black focus:px-3 focus:py-2 focus:rounded-lg">{c.a11y.skip}</a>
 
   <header class="fixed inset-x-0 top-4 z-40 mx-auto flex max-w-4xl items-center justify-between rounded-2xl border border-line bg-black/60 px-4 py-2 backdrop-blur-md">
-    <a href={`/${lang}/`} class="text-sm font-semibold">nahuel<span class="text-accent">.dev</span></a>
+    <a href={`/${lang}/`} class="flex items-center gap-2 whitespace-nowrap text-xs font-semibold min-[360px]:text-sm"><span aria-hidden="true" class="size-2 rounded-full bg-accent"></span>Nahuel Roldan</a>
     <nav class="hidden items-center gap-6 text-sm text-muted lg:flex" aria-label={c.a11y.nav}>
       <a class="transition-colors duration-300 hover:text-white" href="#ai">{c.nav.ai}</a>
       <a class="transition-colors duration-300 hover:text-white" href="#services">{c.nav.services}</a>
@@ -96,7 +111,7 @@ const termLines = c.terminal.lines.flatMap((l) => [{ prompt: true, text: l.cmd }
             <ul class="marquee-list" aria-hidden="true">
               {c.companies.items.map((co) => (
                 <li class="marquee-item" aria-hidden={copy === 1 ? 'true' : undefined}>
-                  {co.logo ? <img src={co.logo} alt={co.name} class="marquee-logo" loading="lazy" /> : co.name}
+                  {co.logo ? <img src={co.logo} alt={copy === 0 ? co.name : ''} class="marquee-logo" {...logoDims(co.logo)} loading="lazy" decoding="async" /> : co.name}
                 </li>
               ))}
             </ul>

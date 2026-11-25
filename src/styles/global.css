@@ -139,7 +139,9 @@ summary::-webkit-details-marker { display: none; }
 .marquee:hover .marquee-track, .marquee:focus-within .marquee-track, .marquee-track.is-paused { animation-play-state: paused; }
 .marquee-list { display: flex; flex-shrink: 0; align-items: center; }
 .marquee-item { padding: 0 24px; white-space: nowrap; font-weight: 600; font-size: 20px; color: var(--color-muted); }
-.marquee-logo { height: 24px; width: auto; }
+.marquee-item { display: flex; align-items: center; min-height: 32px; }
+/* Logos en gris muted uniforme: silueta clara (brightness 0 + invert) con opacity .6 */
+.marquee-logo { display: block; max-height: 28px; max-width: 140px; object-fit: contain; flex: none; filter: brightness(0) invert(1); opacity: .6; }
 @keyframes marquee { to { transform: translateX(-50%); } }
 /* Boton de pausa: solo con JS y sin reduced motion (ahi el carrusel no se anima) */
 .marquee-toggle-wrap { display: none; }
