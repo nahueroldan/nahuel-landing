@@ -2,6 +2,8 @@
 import { existsSync, readFileSync } from 'node:fs';
 
 const errors = [];
+// Marca y contacto salen del JSON (fuente única): el smoke no lleva datos fijos
+const site = (lang) => JSON.parse(readFileSync(new URL(`../src/content/site/${lang}.json`, import.meta.url), 'utf8'));
 const check = (cond, msg) => { if (!cond) errors.push(msg); };
 const read = (p) => readFileSync(new URL(`../dist/${p}`, import.meta.url), 'utf8');
 const strict = process.env.SITE_STRICT === '1';
@@ -35,11 +37,15 @@ for (const id of ['ai', 'services', 'process', 'budget', 'faq', 'contact']) {
 }
 check(/href="mailto:[^"]+"/.test(home), 'es/index.html: sin enlace mailto');
 
-// Logos del carrusel: 8 <img> a /logos/ en la copia visible (la copia duplicada los repite) y cada archivo en dist/
+// Logos del carrusel: si companies.items tiene N logos, N <img> distintos en la copia visible (la copia duplicada los repite) y cada archivo en dist/.
+// Sin empresas, la sección no se renderiza.
+const companies = site('es').companies.items;
+const expectedLogos = companies.filter((i) => i.logo).length;
 const logoSrcs = [...home.matchAll(/<img[^>]*src="(\/logos\/[^"]+)"/g)].map((m) => m[1]);
 const uniqueLogos = [...new Set(logoSrcs)];
-check(uniqueLogos.length === 8, `es/index.html: se esperaban 8 logos distintos, hay ${uniqueLogos.length}`);
-check(logoSrcs.length === 16, `es/index.html: se esperaban 8 <img> de logos por copia del carrusel (16), hay ${logoSrcs.length}`);
+check(uniqueLogos.length === expectedLogos, `es/index.html: se esperaban ${expectedLogos} logos distintos, hay ${uniqueLogos.length}`);
+check(logoSrcs.length === expectedLogos * 2, `es/index.html: se esperaban ${expectedLogos} <img> de logos por copia del carrusel (${expectedLogos * 2}), hay ${logoSrcs.length}`);
+check((companies.length > 0) === home.includes('id="companies-title"'), 'es/index.html: la sección de empresas debe aparecer solo si hay items');
 for (const src of uniqueLogos) check(existsSync(new URL(`../dist${src}`, import.meta.url)), `falta dist${src}`);
 
 // Timeline de contratacion: 8 items por idioma y sin el texto de los pasos viejos
@@ -66,12 +72,15 @@ for (const [file] of Object.entries(pages)) {
   const has = /application\/ld\+json/.test(read(file));
   check(file.endsWith('privacidad/index.html') || file.endsWith('privacy/index.html') ? !has : has, `${file}: JSON-LD ${has ? 'no esperado' : 'faltante'}`);
 }
-// LinkedIn: misma URL en el botón y en sameAs de ambos idiomas, y sin rastro de la vieja
-for (const f of ['es/index.html', 'en/index.html']) {
+// Marca y LinkedIn: mismos datos del JSON en el botón, en sameAs y en el JSON-LD de ambos idiomas
+for (const [f, lang] of [['es/index.html', 'es'], ['en/index.html', 'en']]) {
   const html = read(f);
-  check(html.includes('"sameAs":["https://www.linkedin.com/in/nahuroldan/"]'), `${f}: sameAs debe usar la URL de LinkedIn vigente`);
-  check(html.includes('href="https://www.linkedin.com/in/nahuroldan/"'), `${f}: falta el enlace a LinkedIn`);
-  check(!html.includes('nahuel-roldan-1b2220121'), `${f}: quedó la URL vieja de LinkedIn`);
+  const { brand, contact } = site(lang);
+  check(html.includes(`"sameAs":[${JSON.stringify(contact.linkedin)}]`), `${f}: sameAs debe usar la URL de LinkedIn del JSON`);
+  check(html.includes(`href="${contact.linkedin}"`), `${f}: falta el enlace a LinkedIn`);
+  check(html.includes(`"name":${JSON.stringify(brand.name)}`), `${f}: el JSON-LD debe usar brand.name`);
+  check(html.includes(`<meta name="theme-color" content="${brand.themeColor}"`), `${f}: theme-color debe ser brand.themeColor`);
+  check(html.includes(brand.copyrightHolder), `${f}: falta el titular del copyright`);
 }
 check(read('robots.txt').includes('Sitemap:'), 'robots.txt sin Sitemap');
 

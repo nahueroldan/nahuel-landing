@@ -1,4 +1,25 @@
 {
+  "brand": {
+    "name": "Nahuel Roldan",
+    "jobTitle": "Senior Software Engineer",
+    "knowsAbout": [
+      "TypeScript",
+      "React",
+      "Next.js",
+      "Node.js",
+      "Java Spring Boot",
+      "CI/CD",
+      "Spec driven development",
+      "AI assisted development",
+      "OAuth",
+      "Clean architecture",
+      "DevOps",
+      "Scrum",
+      "Agile"
+    ],
+    "themeColor": "#000000",
+    "copyrightHolder": "Nahuel Roldan"
+  },
   "meta": {
     "title": "Consultoría de desarrollo web, API y fullstack | Nahuel Roldan",
     "description": "Consultoría IT y AI assisted development para equipos y fundadores: spec driven development, APIs con OAuth y clean architecture, productos fullstack y DevOps.",

@@ -51,7 +51,7 @@ const termLines = c.terminal.lines.flatMap((l) => [{ prompt: true, text: l.cmd }
   <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-white focus:text-black focus:px-3 focus:py-2 focus:rounded-lg">{c.a11y.skip}</a>
 
   <header class="fixed inset-x-0 top-4 z-40 mx-auto flex max-w-4xl items-center justify-between rounded-2xl border border-line bg-black/60 px-4 py-2 backdrop-blur-md">
-    <a href={`/${lang}/`} class="flex items-center gap-2 whitespace-nowrap text-xs font-semibold min-[360px]:text-sm"><span aria-hidden="true" class="size-2 rounded-full bg-accent"></span>Nahuel Roldan</a>
+    <a href={`/${lang}/`} class="flex items-center gap-2 whitespace-nowrap text-xs font-semibold min-[360px]:text-sm"><span aria-hidden="true" class="size-2 rounded-full bg-accent"></span>{c.brand.name}</a>
     <nav class="hidden items-center gap-6 text-sm text-muted lg:flex" aria-label={c.a11y.nav}>
       <a class="transition-colors duration-300 hover:text-white" href="#ai">{c.nav.ai}</a>
       <a class="transition-colors duration-300 hover:text-white" href="#services">{c.nav.services}</a>
@@ -103,6 +103,7 @@ const termLines = c.terminal.lines.flatMap((l) => [{ prompt: true, text: l.cmd }
       <p class="hero-in mt-4 text-xs text-muted" style="--i:6">{c.hero.proof}</p>
     </section>
 
+    {c.companies.items.length > 0 && (
     <section class="mx-auto max-w-5xl px-4 pb-16" aria-labelledby="companies-title">
       <h2 id="companies-title" class="reveal mb-8 text-center text-sm font-semibold text-muted">{c.companies.title}</h2>
       <ul class="sr-only">{c.companies.items.map((co) => <li>{co.name}</li>)}</ul>
@@ -125,6 +126,7 @@ const termLines = c.terminal.lines.flatMap((l) => [{ prompt: true, text: l.cmd }
         </button>
       </p>
     </section>
+    )}
 
     <section id="ai" class="mx-auto max-w-5xl px-4 py-24">
       <div class="rounded-3xl border border-line bg-surface p-6 sm:p-8">
@@ -312,7 +314,7 @@ const termLines = c.terminal.lines.flatMap((l) => [{ prompt: true, text: l.cmd }
   </main>
 
   <footer class="border-t border-line px-4 py-8 text-center text-sm text-muted">
-    © {new Date().getFullYear()} Nahuel Roldan. {c.footer.rights}
+    © {new Date().getFullYear()} {c.brand.copyrightHolder}. {c.footer.rights}
     <a href={lang === 'es' ? '/es/privacidad/' : '/en/privacy/'} class="ml-3 underline underline-offset-4 transition-colors duration-300 hover:text-white">{c.footer.privacy}</a>
   </footer>
 </Layout>

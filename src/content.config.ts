@@ -9,6 +9,8 @@ const item = z.object({ title: z.string(), text: z.string() });
 const site = defineCollection({
   loader: glob({ pattern: '*.json', base: './src/content/site' }),
   schema: z.object({
+    // Fuente única de marca: identidad, JSON-LD, theme-color y copyright
+    brand: z.object({ name: z.string(), jobTitle: z.string(), knowsAbout: z.array(z.string()), themeColor: z.string().regex(/^#[0-9a-fA-F]{6}$/), copyrightHolder: z.string() }),
     meta: z.object({ title: z.string(), description: z.string(), ogAlt: z.string() }),
     a11y: z.object({ skip: z.string(), nav: z.string(), switchLang: z.string(), menu: z.string() }),
     nav: z.object({ ai: z.string(), services: z.string(), process: z.string(), budget: z.string(), faq: z.string(), contact: z.string(), projects: z.string(), leadership: z.string() }),

@@ -1,5 +1,8 @@
 ---
+import { getEntry } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
+
+const brand = (await getEntry('site', 'es'))?.data.brand;
 
 // Página estática: el idioma se elige en el cliente según el prefijo de la URL o el idioma del navegador.
 const copy = {
@@ -7,7 +10,7 @@ const copy = {
   en: { title: 'This page does not exist', home: 'Home', href: '/en/' },
 };
 ---
-<Layout title="404 | Nahuel Roldan" description="Page not found" lang="es" noindex>
+<Layout title={`404 | ${brand?.name}`} description="Page not found" lang="es" noindex>
   <main class="mx-auto flex min-h-screen max-w-3xl flex-col items-center justify-center px-4 text-center">
     <p class="text-sm text-accent">404</p>
     {Object.entries(copy).map(([l, t]) => (

@@ -16,7 +16,7 @@ if (!entry) throw new Error(`Missing content for ${lang}`);
 const c = entry.data;
 ---
 <Layout
-  title={`${c.privacy.title} | Nahuel Roldan`}
+  title={`${c.privacy.title} | ${c.brand.name}`}
   description={c.privacy.title}
   lang={lang}
   alternates={{ es: '/es/privacidad/', en: '/en/privacy/' }}

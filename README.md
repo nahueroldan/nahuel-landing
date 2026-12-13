@@ -22,12 +22,20 @@ Landing bilingüe (es/en) de Nahuel Roldan para captar consultas de desarrollo w
 | `npm run build` | Genera el sitio estático en `dist/` |
 | `npm run preview` | Sirve `dist/` localmente |
 | `npm run smoke` | Revisa `dist/` después del build (páginas, SEO, robots, sitemap). Requiere `npm run build` antes |
+| `npm run new -- <destino> --name "Cliente" --email a@b.c` | Genera una landing nueva a partir de esta plantilla (ver abajo) |
 | `npm run og` | Regenera `public/og.png` con Chromium y las fuentes del sitio. Requiere Chromium: `npx playwright install chromium`, o `CHROMIUM_PATH` con la ruta al ejecutable |
 
 Los logos de empresas (`public/logos/`) son de uso nominativo; procedencia y reglas en [docs/logos.md](docs/logos.md).
 
+<!-- template:start -->
+## Usar como plantilla
+
+Este repo sirve de base para landings nuevas: `npm run new -- ../cliente --name "Cliente" --email hola@cliente.com` copia el proyecto, reemplaza marca y contacto, marca el resto del copy como `[Editar]` y deja un repo git listo. Flujo y checklist de entrega en [docs/template.md](docs/template.md).
+<!-- template:end -->
+
 ## Editar contenido
 
+- La marca (nombre, cargo, temas del JSON-LD, theme-color, titular del copyright) está en el bloque `brand` de los JSON.
 - Todo el texto visible está en `src/content/site/es.json` y `src/content/site/en.json`. Los dos archivos deben tener la misma estructura.
 - La forma de esos JSON está validada por el esquema de `src/content.config.ts`: si falta un campo, el build falla.
 - Los proyectos son archivos `.md` en `src/content/projects/`, uno por proyecto y por idioma (campo `lang`).
@@ -52,7 +60,7 @@ SITE_URL=https://nahuel.dev SITE_STRICT=1 npm run build
 ```text
 astro.config.mjs        Configuración y guardia de dominio
 public/                 Estáticos (favicon, og.png)
-scripts/                Imagen OG y smoke test del build
+scripts/                Imagen OG, smoke test del build y generador de landings
 tests/                  Tests de Vitest
 src/content/site/       Textos es y en (JSON)
 src/content/projects/   Proyectos (Markdown)
