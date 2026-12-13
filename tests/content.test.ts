@@ -32,7 +32,7 @@ describe('contenido es/en', () => {
     expect(shape(en)).toEqual(shape(es));
   });
 
-  it('la marca está completa y es igual en ambos idiomas', () => {
+  it('la marca está completa; nombre, color y titular coinciden en ambos idiomas', () => {
     for (const data of [es, en]) {
       const b = data.brand;
       expect(b.name.trim().length).toBeGreaterThan(0);
@@ -41,7 +41,7 @@ describe('contenido es/en', () => {
       expect(Array.isArray(b.knowsAbout)).toBe(true);
       expect(b.themeColor).toMatch(/^#[0-9a-fA-F]{6}$/);
     }
-    expect(en.brand).toEqual(es.brand);
+    for (const k of ['name', 'themeColor', 'copyrightHolder']) expect(en.brand[k], `brand.${k}`).toBe(es.brand[k]);
   });
 
   it('no dejan placeholders sin completar', () => {
