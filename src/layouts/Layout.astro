@@ -5,6 +5,7 @@ import '../styles/global.css';
 interface Props { title: string; description: string; lang: string; alternates?: { es: string; en: string }; noindex?: boolean; schema?: boolean }
 const { title, description, lang, alternates = { es: '/es/', en: '/en/' }, noindex = false, schema = false } = Astro.props;
 const site = (await getEntry('site', lang === 'en' ? 'en' : 'es'))?.data;
+const brand = site?.brand;
 const ogImage = new URL('/og.png', Astro.site);
 const ogLocale = lang === 'en' ? 'en_US' : 'es_AR';
 const ogAlternate = lang === 'en' ? 'es_AR' : 'en_US';
@@ -18,21 +19,21 @@ const jsonLd = {
     {
       '@type': 'ProfessionalService',
       '@id': `${homeUrl}#service`,
-      name: 'Nahuel Roldan',
+      name: brand?.name,
       description,
       url: homeUrl,
       image: ogImage.toString(),
       email: site?.contact.email,
       contactPoint: { '@type': 'ContactPoint', email: site?.contact.email, availableLanguage: ['es', 'en'] },
-      knowsAbout: ['TypeScript', 'React', 'Next.js', 'Node.js', 'Java Spring Boot', 'CI/CD', 'Spec driven development', 'AI assisted development', 'OAuth', 'Clean architecture', 'DevOps', 'Scrum', 'Agile'],
+      knowsAbout: brand?.knowsAbout,
       sameAs: [linkedin],
       founder: { '@id': `${homeUrl}#person` },
     },
     {
       '@type': 'Person',
       '@id': `${homeUrl}#person`,
-      name: 'Nahuel Roldan',
-      jobTitle: 'Senior Software Engineer',
+      name: brand?.name,
+      jobTitle: brand?.jobTitle,
       url: homeUrl,
       sameAs: [linkedin],
       worksFor: { '@id': `${homeUrl}#service` },
@@ -71,7 +72,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
     {schema && !noindex && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
-    <meta name="theme-color" content="#000000" />
+    <meta name="theme-color" content={brand?.themeColor} />
   </head>
   <body>
     <slot />

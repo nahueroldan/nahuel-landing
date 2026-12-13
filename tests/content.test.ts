@@ -32,6 +32,18 @@ describe('contenido es/en', () => {
     expect(shape(en)).toEqual(shape(es));
   });
 
+  it('la marca está completa y es igual en ambos idiomas', () => {
+    for (const data of [es, en]) {
+      const b = data.brand;
+      expect(b.name.trim().length).toBeGreaterThan(0);
+      expect(b.jobTitle.trim().length).toBeGreaterThan(0);
+      expect(b.copyrightHolder.trim().length).toBeGreaterThan(0);
+      expect(Array.isArray(b.knowsAbout)).toBe(true);
+      expect(b.themeColor).toMatch(/^#[0-9a-fA-F]{6}$/);
+    }
+    expect(en.brand).toEqual(es.brand);
+  });
+
   it('no dejan placeholders sin completar', () => {
     for (const [lang, data] of [['es', es], ['en', en]] as const) {
       const pending = strings(data).filter(([, s]) => /\{\{|\}\}|lorem ipsum/i.test(s) || /\bTODO\b/.test(s));
@@ -50,7 +62,7 @@ describe('contenido es/en', () => {
   it('LinkedIn y WhatsApp coinciden en ambos idiomas', () => {
     expect(en.contact.linkedin).toBe(es.contact.linkedin);
     expect(en.contact.whatsapp).toBe(es.contact.whatsapp);
-    expect(es.contact.linkedin).toMatch(/^https:\/\/www\.linkedin\.com\/in\/[\w-]+\/?$/);
+    expect(es.contact.linkedin).toMatch(/^https:\/\/www\.linkedin\.com\/(in|company)\/[\w-]+\/?$/);
   });
 
   it('el email es válido y coincide en ambos idiomas', () => {
@@ -98,8 +110,8 @@ describe('contenido es/en', () => {
   it('los logos de empresas existen en public/ y coinciden en es y en', () => {
     const logos = (d: typeof es) => d.companies.items.map((i: { name: string; logo?: string }) => [i.name, i.logo ?? null]);
     expect(logos(en)).toEqual(logos(es));
+    // companies.items puede estar vacío (landings nuevas): en ese caso no se exige ningún logo
     const withLogo = es.companies.items.filter((i: { logo?: string }) => i.logo);
-    expect(withLogo.length).toBeGreaterThan(0);
     for (const i of withLogo) {
       expect(i.logo.startsWith('/logos/'), i.logo).toBe(true);
       expect(existsSync(new URL(`../public${i.logo}`, import.meta.url)), `falta public${i.logo}`).toBe(true);
