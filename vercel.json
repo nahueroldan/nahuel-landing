@@ -1,0 +1,36 @@
+{
+  "redirects": [
+    {
+      "source": "/butaca",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.nahuroldan.dev"
+        }
+      ],
+      "destination": "https://nahuroldan.dev/butaca",
+      "permanent": true
+    },
+    {
+      "source": "/butaca/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.nahuroldan.dev"
+        }
+      ],
+      "destination": "https://nahuroldan.dev/butaca/:path*",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/butaca",
+      "destination": "https://butaca-seven-ruddy.vercel.app/butaca"
+    },
+    {
+      "source": "/butaca/:path*",
+      "destination": "https://butaca-seven-ruddy.vercel.app/butaca/:path*"
+    }
+  ]
+}
